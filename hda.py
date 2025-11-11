@@ -21,10 +21,10 @@ del final_mcg["Date of Admission"]
 
 print(pd.DataFrame(final_mcg))
 
-medication_counts = final_mcg["Medication"].value_counts()
+medication_counts = final_mcg[["Medication"]].value_counts()
 print(medication_counts)
 
-bloodtype_counts = final_mcg["Blood Type"].value_counts()
+bloodtype_counts = final_mcg[["Blood Type"]].value_counts()
 print(bloodtype_counts)
 
 medication_counts.plot(kind= 'bar')
@@ -38,3 +38,29 @@ plt.xlabel('Blood type')
 plt.ylabel('Number of Patients')
 plt.title('Blood Type Distribution among Obese Male Patients (18-24) Admitted for Emergency')
 plt.show()
+
+
+# Testing branching with a simple calculator function
+def calculator(a, b, op):
+    if op == "+":
+        return a + b
+    elif op == "-":
+        return a - b
+    elif op == "/":
+        if b == 0:
+            raise ZeroDivisionError("Cannot divide by zero")
+        return a / b
+    elif op == "*":
+        return a * b
+    else:
+        raise ValueError(f"Unknown operator: {op}")
+
+try:
+    x = float(input("Input the 1st number: "))
+    y = float(input("Input the 2nd number: "))
+    op = input("Operator (+, -, *, /): ").strip()
+    result = calculator(x, y, op)
+except Exception as e:
+    print("Error:", e)
+else:
+    print("Result:", result)
